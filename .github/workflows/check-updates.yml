@@ -25,6 +25,11 @@ jobs:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
       - name: Save last-seen builds
         if: always()
+        run: node scripts/reply-mentions.mjs
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+      - name: Save builds and mention cursors
+        if: always()
         run: |
           git diff --quiet -- state.json 2>/dev/null && git ls-files --error-unmatch state.json >/dev/null 2>&1 && exit 0
           git config user.name "heartbeat-bot"
