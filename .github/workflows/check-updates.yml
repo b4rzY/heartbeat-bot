@@ -23,11 +23,6 @@ jobs:
         run: node scripts/sync-roles.mjs
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
-      - name: Save last-seen builds
-        if: always()
-        run: node scripts/reply-mentions.mjs
-        env:
-          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
       - name: Save builds and mention cursors
         if: always()
         run: |
