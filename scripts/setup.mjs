@@ -72,12 +72,7 @@ for (const g of GAMES) {
   config.games[g.slug] = { roleId: role.id, updatesId: updates.id, chatId: chat.id };
 }
 
-// Keep game categories in GAMES order, in the slots they already occupy
-const cats = channels.filter((c) => c.type === CATEGORY)
-  .sort((a, b) => a.position - b.position || (BigInt(a.id) < BigInt(b.id) ? -1 : 1));
-const queue = [...gameCats];
-const order = cats.map((c) => (gameCats.includes(c.id) ? queue.shift() : c.id));
-await discord('PATCH', `/guilds/${GUILD}/channels`, order.map((id, position) => ({ id, position })));
+// Preserve the operator's existing category ordering.
 writeFileSync(new URL('../config.json', import.meta.url), JSON.stringify(config, null, 2) + '\n');
 
 // Role picker message (edit ours if it already exists)

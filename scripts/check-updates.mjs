@@ -14,6 +14,7 @@ const state = existsSync(STATE_URL) ? JSON.parse(readFileSync(STATE_URL)) : {};
 
 for (const game of GAMES.filter((g) => g.appid)) {
   const ids = config.games[game.slug];
+  if (!ids?.updatesId || !ids?.roleId) { console.log(`${game.name}: awaiting channel provisioning`); continue; }
   const s = (state[game.slug] ??= { notes: [] });
   try {
     const build = await getBuild(game);
