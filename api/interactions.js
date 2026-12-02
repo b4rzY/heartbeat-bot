@@ -3,6 +3,8 @@
 import { createPublicKey, verify } from 'node:crypto';
 import config from '../config.json' with { type: 'json' };
 import { discord } from '../lib/discord.js';
+import { waitUntil } from '@vercel/functions';
+import { openTicket } from '../lib/tickets.js';
 
 const key = createPublicKey({
   key: Buffer.concat([Buffer.from('302a300506032b6570032100', 'hex'), Buffer.from(process.env.DISCORD_PUBLIC_KEY, 'hex')]),
@@ -23,6 +25,18 @@ export async function POST(request) {
 
   const i = JSON.parse(body);
   if (i.type === 1) return Response.json({ type: 1 }); // PING
+  if (i.guild_id !== config.guildId) return reply('This action is only available in Heart Beat.');
+  if (i.type === 3 && i.data.custom_id === 'support:open') {
+    waitUntil((async () => {
+      let content;
+      try { content = await openTicket(i, config, discord); }
+      catch { content = 'Ticket creation failed. Please retry or contact King’s support.'; }
+      await discord('PATCH', `/webhooks/${i.application_id}/${i.token}/messages/@original`, {
+        content, allowed_mentions: { parse: [] },
+      });
+    })());
+    return Response.json({ type: 5, data: { flags: 64 } });
+  }
 
   if (i.type === 3 && i.data.custom_id.startsWith('role:')) {
     const roleId = i.data.custom_id.slice(5);

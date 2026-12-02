@@ -1,6 +1,6 @@
 // Idempotent: creates roles, categories and channels for Heart Beat, posts the
 // role picker, and writes config.json with the resulting IDs. Never deletes.
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, readFileSync } from 'node:fs';
 import { discord } from '../lib/discord.js';
 import { GAMES } from '../lib/games.js';
 
@@ -26,8 +26,8 @@ async function ensureRole(name, color) {
 async function ensureChannel(name, type, parentId, overwrites, topic) {
   const found = channels.find((c) => c.name === name && c.type === type && (c.parent_id ?? null) === (parentId ?? null));
   if (found) {
-    // Keep permissions in sync on re-runs
-    await discord('PATCH', `/channels/${found.id}`, { permission_overwrites: overwrites });
+    // Existing channels may have deliberate manual access overrides.
+    // Provisioning new games must never replace those permissions.
     return found;
   }
   const ch = await discord('POST', `/guilds/${GUILD}/channels`, {
@@ -56,7 +56,9 @@ await ensureChannel('suggestions', TEXT, community.id, [], 'Ideas for the server
 await ensureChannel('bug-reports', TEXT, community.id, [], 'Server or bot bugs: what happened, what you expected, screenshots');
 
 // Games
-const config = { guildId: GUILD, games: {} };
+const config = JSON.parse(readFileSync(new URL('../config.json', import.meta.url)));
+config.guildId = GUILD;
+config.games ??= {};
 const gameCats = [];
 for (const g of GAMES) {
   const role = await ensureRole(g.name, g.color);
