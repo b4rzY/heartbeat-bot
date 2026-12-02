@@ -27,6 +27,19 @@ export async function POST(request) {
   const i = JSON.parse(body);
   if (i.type === 1) return Response.json({ type: 1 }); // PING
   if (i.guild_id !== config.guildId) return reply('This action is only available in Heart Beat.');
+  if(i.type===3&&i.data.custom_id==='support:ask')return Response.json({type:9,data:{custom_id:'support:question',title:'Ask Heart Beat',components:[{type:1,components:[{type:4,custom_id:'question',label:'Your question or error code',style:2,required:true,max_length:1500}]}]}});
+  if(i.type===5&&i.data.custom_id==='support:question'){
+    const question=i.data.components?.flatMap(row=>row.components||[]).find(c=>c.custom_id==='question')?.value;
+    waitUntil((async()=>{
+      let content='Support answers are unavailable. Please open a private ticket.';
+      try{
+        const response=await fetch('https://heartbeatpub.com/api/internal/support/answer',{method:'POST',headers:{'content-type':'application/json',authorization:`Bearer ${process.env.HEARTBEAT_DISCORD_SYNC_SECRET}`},body:JSON.stringify({question}),signal:AbortSignal.timeout(15000)});
+        if(response.ok){const data=await response.json();if(data.ok)content=data.answer+(data.source?`\n\nSource: ${data.source}`:'');}
+      }catch{}
+      await discord('PATCH',`/webhooks/${i.application_id}/${i.token}/messages/@original`,{content:content.slice(0,2000),allowed_mentions:{parse:[]}});
+    })());
+    return Response.json({type:5,data:{flags:64}});
+  }
   if (i.type === 3 && i.data.custom_id === 'support:open') {
     waitUntil((async () => {
       let content;

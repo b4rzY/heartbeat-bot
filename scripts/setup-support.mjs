@@ -31,6 +31,7 @@ writeFileSync(configUrl,JSON.stringify(config,null,2)+'\n');
 // Publish the button only after the matching handler has been deployed.
 if(process.argv.includes('--publish')) {
   const body={embeds:[{title:'Heart Beat Support',description:'Press Open ticket to talk privately with King’s support. Include your game and error code. Never share passwords or license keys.',color:0xe91e63}],components:[{type:1,components:[{type:2,style:1,label:'Open ticket',custom_id:'support:open'}]}],allowed_mentions:{parse:[]}};
+  body.components[0].components.push({type:2,style:2,label:'Ask Heart Beat',custom_id:'support:ask'});
   const messages=await discord('GET',`/channels/${panel.id}/messages?limit=50`);
   const old=messages.find(m=>m.author.id===me.id&&m.components?.some(row=>row.components?.some(c=>c.custom_id==='support:open')));
   await discord(old?'PATCH':'POST',`/channels/${panel.id}/messages${old?'/'+old.id:''}`,body);
