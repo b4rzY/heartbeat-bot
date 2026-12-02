@@ -5,6 +5,7 @@ const config = JSON.parse(readFileSync(configUrl));
 const guild = config.guildId;
 const roles = await discord('GET', `/guilds/${guild}/roles`);
 const kings = roles.filter(r => /^king(?:['’]?s)?$/i.test(r.name.trim()));
+console.log('Administrator roles (Discord bypasses channel overrides):', JSON.stringify(roles.filter(r=>(BigInt(r.permissions)&8n)!==0n).map(r=>({name:r.name,id:r.id,managed:r.managed}))));
 if (kings.length !== 1) throw Error('Expected exactly one King’s support role.');
 const me = await discord('GET', '/users/@me');
 const channels = await discord('GET', `/guilds/${guild}/channels`);
