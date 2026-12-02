@@ -14,6 +14,7 @@ export async function POST(request) {
   if(!data.ok||!Array.isArray(data.roster)||!Array.isArray(data.roleCatalog))return Response.json({ok:false},{status:502});
   const roles=await discord('GET',`/guilds/${config.guildId}/roles`);
   const mapping=new Map();
+  const privateMappings=new Map();
   for(const entry of data.roleCatalog){
     if(entry.id!=='beta'&&!entry.id.startsWith('game:'))continue;
     const name=`HB Access · ${entry.id}`;
@@ -22,15 +23,17 @@ export async function POST(request) {
     if(!role){role=await discord('POST',`/guilds/${config.guildId}/roles`,{name,permissions:'0',mentionable:false});roles.push(role);}
     if(BigInt(role.permissions)!==0n)throw Error('Managed access role has unexpected server permissions');
     mapping.set(entry.id,role.id);
+    const normalized=entry.name.toLowerCase().replace(/ access$/,'').replace(/[^a-z0-9]/g,'');
+    if(normalized==='gaylorant'&&config.games['gay-lorant'])privateMappings.set(entry.id,config.games['gay-lorant'].roleId);
   }
-  const managed=roles.filter(r=>r.name.startsWith('HB Access · ')&&BigInt(r.permissions)===0n).map(r=>r.id);
+  const managed=[...new Set([...roles.filter(r=>r.name.startsWith('HB Access · ')&&BigInt(r.permissions)===0n).map(r=>r.id),...privateMappings.values()])];
   let changed=0,missing=0;
   for(const entry of data.roster){
     if(!/^\d{17,20}$/.test(entry.discordId)||!Array.isArray(entry.roles))throw Error('Invalid roster');
     let member;
     try{member=await discord('GET',`/guilds/${config.guildId}/members/${entry.discordId}`);}
     catch(error){if(String(error.message).includes('-> 404')){missing++;continue;}throw error;}
-    const wanted=new Set(entry.roles.map(id=>mapping.get(id)).filter(Boolean));
+    const wanted=new Set(entry.roles.flatMap(id=>[mapping.get(id),privateMappings.get(id)]).filter(Boolean));
     for(const roleId of managed){
       const has=member.roles.includes(roleId),want=wanted.has(roleId);
       if(has===want)continue;
