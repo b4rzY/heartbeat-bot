@@ -63,10 +63,13 @@ const gameCats = [];
 for (const g of GAMES) {
   const role = await ensureRole(g.name, g.color);
   // Everyone can read every game; the role is only for update pings.
-  const open = [botAllow];
+  const open = g.private ? [botAllow,
+    { id: everyone, type: 0, allow: '0', deny: String(P.VIEW) },
+    { id: role.id, type: 0, allow: String(P.VIEW | P.SEND | P.HISTORY), deny: '0' },
+  ] : [botAllow];
   const cat = await ensureChannel(`${g.emoji} ${g.name}`, CATEGORY, null, open);
   gameCats.push(cat.id);
-  const updates = await ensureChannel(`${g.slug}-updates`, TEXT, cat.id, readOnly,
+  const updates = await ensureChannel(`${g.slug}-updates`, TEXT, cat.id, g.private ? open.map(p => p.id === role.id ? {...p,allow:String(P.VIEW | P.HISTORY),deny:String(P.SEND)} : p) : readOnly,
     g.appid ? `Official ${g.name} patch notes & news (auto-posted from Steam)` : `Official ${g.name} news`);
   const chat = await ensureChannel(`${g.slug}-chat`, TEXT, cat.id, open, `${g.name} talk, LFG, clips`);
   config.games[g.slug] = { roleId: role.id, updatesId: updates.id, chatId: chat.id };
@@ -77,10 +80,11 @@ writeFileSync(new URL('../config.json', import.meta.url), JSON.stringify(config,
 
 // Role picker message (edit ours if it already exists)
 const rows = [];
-for (let i = 0; i < GAMES.length; i += 5) {
+const selectableGames = GAMES.filter(g => !g.private);
+for (let i = 0; i < selectableGames.length; i += 5) {
   rows.push({
     type: 1,
-    components: GAMES.slice(i, i + 5).map((g) => ({
+    components: selectableGames.slice(i, i + 5).map((g) => ({
       type: 2, style: 2, label: g.name, emoji: { name: g.emoji }, custom_id: `role:${config.games[g.slug].roleId}`,
     })),
   });

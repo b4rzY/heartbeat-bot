@@ -5,13 +5,14 @@ import config from '../config.json' with { type: 'json' };
 import { discord } from '../lib/discord.js';
 import { waitUntil } from '@vercel/functions';
 import { openTicket } from '../lib/tickets.js';
+import { GAMES } from '../lib/games.js';
 
 const key = createPublicKey({
   key: Buffer.concat([Buffer.from('302a300506032b6570032100', 'hex'), Buffer.from(process.env.DISCORD_PUBLIC_KEY, 'hex')]),
   format: 'der',
   type: 'spki',
 });
-const gameRoles = new Set(Object.values(config.games).map((g) => g.roleId));
+const gameRoles = new Set(GAMES.filter(g => !g.private).map(g => config.games[g.slug]?.roleId).filter(Boolean));
 
 const reply = (content) => Response.json({ type: 4, data: { content, flags: 64 } });
 
