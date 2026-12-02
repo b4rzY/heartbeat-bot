@@ -36,8 +36,8 @@
   },
   "arena-breakout": {
     "notes": [],
-    "buildid": "26473477",
-    "changedAt": 1794279428
+    "buildid": "26883658",
+    "changedAt": 1795489758
   },
   "scum": {
     "notes": [
@@ -57,10 +57,11 @@
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302231342",
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302238257",
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849192144179278",
-      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849192144183645"
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849192144183645",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567568875"
     ],
-    "buildid": "26621909",
-    "changedAt": 1794500980
+    "buildid": "27056306",
+    "changedAt": 1796223587
   },
   "dayz": {
     "notes": [
@@ -134,8 +135,8 @@
     "notes": [
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1834602721202516"
     ],
-    "buildid": "25932352",
-    "changedAt": 1792515769
+    "buildid": "26616124",
+    "changedAt": 1795111633
   },
   "halloween": {
     "notes": [
@@ -151,7 +152,54 @@
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302239982",
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302249721"
     ],
-    "buildid": "26370921",
-    "changedAt": 1793653266
+    "buildid": "26949024",
+    "changedAt": 1796065276
+  },
+  "rob-run": {
+    "notes": [
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849458702693254",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110432538",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853003599"
+    ],
+    "buildid": "27096853",
+    "changedAt": 1796242655
+  },
+  "dead-by-daylight": {
+    "notes": [
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302231335",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302235142",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643356687",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110432541",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110447019",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853004040"
+    ],
+    "buildid": "26935610",
+    "changedAt": 1796140671
+  },
+  "active-matter": {
+    "notes": [
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110427645",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110432718",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852980751",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852989025",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853002836"
+    ],
+    "buildid": "27086340",
+    "changedAt": 1796211777
+  },
+  "cs2": {
+    "notes": [
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846018067931597",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846651706675829",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847286114034398",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302232686",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848557880481353",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849192144180746",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110421976",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110426557",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110444052"
+    ],
+    "buildid": "27045800",
+    "changedAt": 1796086791
   }
 }
