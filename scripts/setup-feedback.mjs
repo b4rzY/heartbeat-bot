@@ -1,0 +1,16 @@
+import config from '../config.json' with {type:'json'};
+import {discord} from '../lib/discord.js';
+const path=`/guilds/${config.guildId}/channels`;
+let channels=await discord('GET',path);
+const suggestions=channels.find(c=>c.id==='1555637351647285279');
+if(!suggestions)throw Error('Suggestions channel not found');
+let feedback=channels.find(c=>c.name==='feedback'&&c.parent_id===suggestions.parent_id&&c.type===0);
+if(!feedback)feedback=await discord('POST',path,{name:'feedback',type:0,parent_id:suggestions.parent_id,topic:'Share feedback about Heart Beat, our products, and your support experience.',permission_overwrites:suggestions.permission_overwrites});
+channels=await discord('GET',path);
+const siblings=channels.filter(c=>c.parent_id===suggestions.parent_id&&c.type===0&&c.id!==feedback.id).sort((a,b)=>a.position-b.position);
+siblings.splice(siblings.findIndex(c=>c.id===suggestions.id)+1,0,feedback);
+const base=Math.min(...siblings.map(c=>c.position));
+await discord('PATCH',path,siblings.map((c,index)=>({id:c.id,position:base+index})));
+const verified=(await discord('GET',path)).filter(c=>c.parent_id===suggestions.parent_id&&c.type===0).sort((a,b)=>a.position-b.position);
+if(verified[verified.findIndex(c=>c.id===suggestions.id)+1]?.id!==feedback.id)throw Error('Feedback order verification failed');
+console.log(JSON.stringify({feedbackId:feedback.id,order:verified.map(c=>c.name)}));
