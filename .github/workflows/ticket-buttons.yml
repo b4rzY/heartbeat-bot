@@ -1,5 +1,11 @@
 name: Add ticket close buttons
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      test_delivery:
+        type: boolean
+        default: false
+        description: Send barzY a disposable test transcript
 permissions:
   contents: read
 jobs:
@@ -12,5 +18,9 @@ jobs:
           node-version: 24
       - run: node --test
       - run: node scripts/add-ticket-close-buttons.mjs
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+      - if: inputs.test_delivery
+        run: node scripts/test-ticket-close.mjs
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
