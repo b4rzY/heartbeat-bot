@@ -1,6 +1,7 @@
 import { timingSafeEqual } from 'node:crypto';
 import config from '../config.json' with {type:'json'};
 import { discord } from '../lib/discord.js';
+import { ensureSpooferChannels } from '../lib/spoofer-channels.js';
 
 const snowflake = id => typeof id === 'string' && /^\d{17,20}$/.test(id);
 const forbidden = error => error?.status === 403 || /-> 403(?:\s|$)/.test(String(error?.message));
@@ -68,7 +69,7 @@ export function createSyncHandler({env = process.env, requestDiscord = discord, 
     const roleSpecs = [];
     for (const entry of data.roleCatalog) {
       if (typeof entry?.id !== 'string' || typeof entry.name !== 'string') return Response.json({ok:false,error:'Invalid role catalog'}, {status:502});
-      if (entry.id !== 'beta' && !entry.id.startsWith('game:')) continue;
+      if (entry.id !== 'beta' && !entry.id.startsWith('game:') && entry.id !== 'product:hwid-spoofer') continue;
       const name = 'HB Access · ' + entry.id;
       if (name.length > 100) return Response.json({ok:false,error:'Invalid role catalog'}, {status:502});
       roleSpecs.push({...entry,roleName:name});
@@ -77,6 +78,15 @@ export function createSyncHandler({env = process.env, requestDiscord = discord, 
     if (!Array.isArray(roles)) throw Error('Invalid guild roles');
     for (const role of roles.filter(r => r.name.startsWith('HB Access · '))) {
       if (BigInt(role.permissions) !== 0n) throw Error('Managed access role has unexpected server permissions');
+    }
+    // The production daemon calls this endpoint on startup and every two minutes.
+    // Provision the private product channels here so they appear without running
+    // the one-off game-setup workflow, while preserving existing channel settings.
+    if (roleSpecs.some(entry => entry.id === 'product:hwid-spoofer')) {
+      if (!snowflake(config.support?.botId)) throw Error('Missing configured Discord bot ID');
+      const channels = await requestDiscord('GET', '/guilds/' + guildId + '/channels');
+      if (!Array.isArray(channels)) throw Error('Invalid guild channels');
+      await ensureSpooferChannels({discord:requestDiscord,guildId,botId:config.support.botId,roles,channels});
     }
 
     // The server independently verifies a linked member with its User role.

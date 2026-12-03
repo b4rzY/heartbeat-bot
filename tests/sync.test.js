@@ -15,12 +15,19 @@ const token = 'bot-token';
 function harness({roster = [{discordId:aliceId,roles:[],forumName:'Alice'}], revokedDiscordIds = [],
   roleCatalog = [],
   members = {[aliceId]:{roles:[verifiedRoleId],nick:null,user:{id:aliceId,username:'alice_global'}}},
-  guildFeatures = [], roles = [], failNickFor = [], failRoleFor = [], env = {DISCORD_TOKEN:token,HEARTBEAT_DISCORD_SYNC_SECRET:secret,HEARTBEAT_DISCORD_VERIFIED_ROLE_ID:verifiedRoleId}} = {}) {
+  guildFeatures = [], roles = [], channels = [], failNickFor = [], failRoleFor = [], env = {DISCORD_TOKEN:token,HEARTBEAT_DISCORD_SYNC_SECRET:secret,HEARTBEAT_DISCORD_VERIFIED_ROLE_ID:verifiedRoleId}} = {}) {
   const calls = [], feedback = [];
   const requestDiscord = async (method,path,body) => {
     calls.push({method,path,body});
     if (method === 'GET' && path === `/guilds/${guildId}`) return {features:guildFeatures};
     if (method === 'GET' && path === `/guilds/${guildId}/roles`) return roles;
+    if (method === 'GET' && path === `/guilds/${guildId}/channels`) return channels;
+    if (method === 'POST' && path === `/guilds/${guildId}/roles`) {
+      return {id:String(900000000000000000n+BigInt(roles.length)),...body};
+    }
+    if (method === 'POST' && path === `/guilds/${guildId}/channels`) {
+      return {id:String(800000000000000000n+BigInt(channels.length)),...body,parent_id:body.parent_id??null};
+    }
     const memberPath = path.match(new RegExp(`^/guilds/${guildId}/members/(\\d{17,20})(?:/roles/(\\d{17,20}))?$`));
     if (!memberPath) throw Error(`Unexpected Discord call ${method} ${path}`);
     const [,id,roleId] = memberPath;
@@ -60,7 +67,7 @@ function harness({roster = [{discordId:aliceId,roles:[],forumName:'Alice'}], rev
     }));
     return {status:response.status,body:await response.json()};
   }
-  return {run,calls,feedback,members};
+  return {run,calls,feedback,members,channels};
 }
 
 const nicknamePatches = calls => calls.filter(c => c.method === 'PATCH');
@@ -151,6 +158,24 @@ test('revoked link removes only managed access roles, preserves nickname, then a
   assert.equal(h.members[oldId].nick,'Hand-set');
   assert.equal(nicknamePatches(h.calls).length,0);
   assert.deepEqual(h.feedback,[{handles:[],clearedDiscordIds:[oldId]}]);
+});
+
+test('HWID Spoofer entitlement maps to its dedicated managed Discord role',async () => {
+  const roleName='HB Access · product:hwid-spoofer';
+  const h = harness({
+    roster:[{discordId:aliceId,roles:['member','product:hwid-spoofer'],forumName:'Alice'}],
+    roleCatalog:[{id:'product:hwid-spoofer',name:'HWID Spoofer'}],
+    roles:[{id:managedRoleId,name:roleName,permissions:'0'}],
+  });
+  const {status,body}=await h.run();
+  assert.equal(status,200);
+  assert.equal(body.changed,1);
+  assert.ok(h.members[aliceId].roles.includes(managedRoleId));
+  assert.deepEqual(h.channels.map(channel=>channel.name),['❤️ HWID SPOOFER','hwid-spoofer-updates','hwid-spoofer-chat']);
+  const created=h.calls.filter(call=>call.method==='POST'&&call.path.endsWith('/channels')).length;
+  assert.equal(created,3);
+  assert.equal((await h.run()).status,200);
+  assert.equal(h.calls.filter(call=>call.method==='POST'&&call.path.endsWith('/channels')).length,created,'regular sync preserves existing channels');
 });
 
 test('revoked link clears exact former forum nickname after managed role cleanup',async () => {

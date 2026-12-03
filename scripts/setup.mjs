@@ -3,6 +3,7 @@
 import { writeFileSync, readFileSync } from 'node:fs';
 import { discord } from '../lib/discord.js';
 import { GAMES } from '../lib/games.js';
+import { ensureSpooferChannels } from '../lib/spoofer-channels.js';
 
 const GUILD = '471138099871744030';
 const P = { VIEW: 1n << 10n, SEND: 1n << 11n, EMBED: 1n << 14n, HISTORY: 1n << 16n, THREADS: (1n << 35n) | (1n << 36n) | (1n << 38n), REACT: 1n << 6n };
@@ -74,6 +75,13 @@ for (const g of GAMES) {
   const chat = await ensureChannel(`${g.slug}-chat`, TEXT, cat.id, open, `${g.name} talk, LFG, clips`);
   config.games[g.slug] = { roleId: role.id, updatesId: updates.id, chatId: chat.id };
 }
+
+// Product access is assigned only after the website confirms a live subscription.
+// Keep its category private and its updates channel read-only for members.
+config.products ??= {};
+config.products['hwid-spoofer'] = await ensureSpooferChannels({
+  discord,guildId:GUILD,botId:me.id,roles,channels,
+});
 
 // Preserve the operator's existing category ordering.
 writeFileSync(new URL('../config.json', import.meta.url), JSON.stringify(config, null, 2) + '\n');
