@@ -2,6 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHandler, questionFrom, GUILD_ID} from './handler.js';
 const message = () => ({id:'123', guildId:GUILD_ID, author:{bot:false}, content:'<@42> error 410', mentions:{users:new Map([['42',{}]])}});
+test('Heart Beat role mentions use the same answer path', () => {
+  const roles=new Map([['1555637029558026393',{}]]);
+  assert.equal(questionFrom({...message(),content:'<@&1555637029558026393> loader outdated',mentions:{users:new Map(),roles}},'42'),'loader outdated');
+});
 test('only human mentions in our guild are handled', () => {
   assert.equal(questionFrom(message(),'42'),'error 410');
   assert.equal(questionFrom({...message(),guildId:'other'},'42'),null);

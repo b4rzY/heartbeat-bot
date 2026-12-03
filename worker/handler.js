@@ -1,7 +1,9 @@
 export const GUILD_ID = '471138099871744030';
+export const BOT_ROLE_ID = '1555637029558026393';
 export function questionFrom(message, botId) {
-  if (message.guildId !== GUILD_ID || message.author.bot || message.webhookId || !message.mentions.users.has(botId)) return null;
-  return message.content.replace(new RegExp(`<@!?${botId}>`, 'g'), '').trim().slice(0, 1500) || 'Hello';
+  if (message.guildId !== GUILD_ID || message.author.bot || message.webhookId) return null;
+  if (!message.mentions.users.has(botId) && !message.mentions.roles?.has(BOT_ROLE_ID)) return null;
+  return message.content.replace(new RegExp(`<@!?${botId}>|<@&${BOT_ROLE_ID}>`, 'g'), '').trim().slice(0, 1500) || 'Hello';
 }
 
 export function createHandler({botId, answer, log = console.log}) {

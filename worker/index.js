@@ -3,7 +3,7 @@ import {createHandler} from './handler.js';
 
 if (!process.env.DISCORD_TOKEN || !process.env.HEARTBEAT_DISCORD_SYNC_SECRET) throw Error('Missing required support credentials');
 const client = new Client({
-  intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages],
+  intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent],
   makeCache: Options.cacheWithLimits({...Options.DefaultMakeCacheSettings, MessageManager: 0}),
   allowedMentions: {parse: [], repliedUser: false},
 });

@@ -1,6 +1,6 @@
 # Live support listener
 
-Discord Gateway delivers human mentions immediately. The listener shows typing before calling the existing website support API, which owns the approved documentation and short OpenAI answers. It needs DISCORD_TOKEN and HEARTBEAT_DISCORD_SYNC_SECRET from the existing production environment. No privileged Message Content intent is needed for explicit bot mentions.
+Discord Gateway delivers human mentions immediately. The listener shows typing before calling the existing website support API, which owns the approved documentation and short OpenAI answers. It needs DISCORD_TOKEN and HEARTBEAT_DISCORD_SYNC_SECRET from the existing production environment. Both the Heart Beat app account and its role are accepted. Message Content intent is enabled in the Discord Developer Portal and requested by the listener so role-tagged questions are readable. Only tagged questions are sent to the support API.
 
 Run `npm ci` and `npm start` in this directory on Node 24. Vercel builds its Dockerfile as a production daemon. Monitor runtime logs for `gateway_ready`, `answered` (elapsed milliseconds), or `reply_failed`. Logs omit question and answer content. Discord.js reconnects and resumes the session.
 
