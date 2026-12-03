@@ -21,6 +21,6 @@ jobs:
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
       - if: inputs.test_delivery
-        run: node scripts/test-ticket-close.mjs
+        run: node scripts/verify-ticket-close.mjs
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
