@@ -1,5 +1,8 @@
 {
   "ignoreCommand": "git diff HEAD^ HEAD --quiet -- . ':(exclude)state.json'",
+  "functions": {
+    "api/sync.js": {"maxDuration": 60}
+  },
   "daemons": {
     "discord": {
       "root": "worker",
