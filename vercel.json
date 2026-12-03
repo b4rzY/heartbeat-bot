@@ -1,3 +1,11 @@
 {
-  "ignoreCommand": "git diff HEAD^ HEAD --quiet -- . ':(exclude)state.json'"
+  "ignoreCommand": "git diff HEAD^ HEAD --quiet -- . ':(exclude)state.json'",
+  "daemons": {
+    "discord": {
+      "root": "worker",
+      "entrypoint": "Dockerfile",
+      "instances": {"iad1": 1},
+      "resources": {"requests": {"memory": "1Gi"}}
+    }
+  }
 }

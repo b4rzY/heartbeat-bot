@@ -1,0 +1,1 @@
+{"name":"heartbeat-live-support","private":true,"type":"module","scripts":{"start":"node index.js","test":"node --test"},"engines":{"node":">=22.12"},"dependencies":{"discord.js":"14.28.1"}}

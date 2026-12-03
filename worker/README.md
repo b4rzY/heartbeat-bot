@@ -1,0 +1,11 @@
+# Live support listener
+
+Discord Gateway delivers human mentions immediately. The listener shows typing before calling the existing website support API, which owns the approved documentation and short OpenAI answers. It needs DISCORD_TOKEN and HEARTBEAT_DISCORD_SYNC_SECRET from the existing production environment. No privileged Message Content intent is needed for explicit bot mentions.
+
+Run `npm ci` and `npm start` in this directory on Node 24. Vercel builds its Dockerfile as a production daemon. Monitor runtime logs for `gateway_ready`, `answered` (elapsed milliseconds), or `reply_failed`. Logs omit question and answer content. Discord.js reconnects and resumes the session.
+
+The Supabase minute poll remains a recovery path. Replies share Discord nonce enforcement with the poller to suppress duplicate sends during overlap. The worker handles up to eight concurrent questions; the poller recovers excess messages in text channels. It ignores bots, webhooks, other servers, and messages without a mention.
+
+Vercel Daemons is beta. The minimum instance is 1 GiB. Hobby includes only 420 GB-hours/month across the team, roughly 17.5 days for one continuously running instance, not a full month. No plan upgrade is configured. Polling remains available when the daemon is unavailable. For sustained 24/7 immediate delivery, move this container to an always-on host or arrange additional hosting capacity. See https://vercel.com/docs/daemons/limits.
+
+Rollback: remove `daemons` from vercel.json and redeploy; existing ticket and polling endpoints continue to work.
