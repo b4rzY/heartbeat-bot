@@ -5,6 +5,8 @@ import config from '../config.json' with { type: 'json' };
 import { discord } from '../lib/discord.js';
 import { waitUntil } from '@vercel/functions';
 import { openTicket } from '../lib/tickets.js';
+import {canClose,closeTicket} from '../lib/ticket-close.js';
+export const maxDuration=60;
 import { GAMES } from '../lib/games.js';
 
 const key = createPublicKey({
@@ -27,6 +29,19 @@ export async function POST(request) {
   const i = JSON.parse(body);
   if (i.type === 1) return Response.json({ type: 1 }); // PING
   if (i.guild_id !== config.guildId) return reply('This action is only available in Heart Beat.');
+  if(i.type===3&&['support:close','support:transcript'].includes(i.data.custom_id)){
+    const channel=await discord('GET',`/channels/${i.channel_id}`);
+    if(!canClose(i,channel,config))return reply('Only the ticket opener or King’s can do this.');
+    return Response.json({type:9,data:{custom_id:'support:close-submit',title:i.data.custom_id==='support:close'?'Close Ticket':'Send Transcript',components:[{type:1,components:[{type:4,custom_id:'reason',label:'Reason (optional — leave blank to skip)',style:2,required:false,max_length:1000}]}]}});
+  }
+  if(i.type===5&&i.data.custom_id==='support:close-submit'){
+    waitUntil((async()=>{
+      let content;
+      try{content=await closeTicket(i,config,discord);}catch{content='Could not finish closing or sending the transcript. The ticket history is preserved; please retry.';}
+      await discord('PATCH',`/webhooks/${i.application_id}/${i.token}/messages/@original`,{content,allowed_mentions:{parse:[]}});
+    })());
+    return Response.json({type:5,data:{flags:64}});
+  }
   if(i.type===3&&i.data.custom_id==='support:ask')return Response.json({type:9,data:{custom_id:'support:question',title:'Ask Heart Beat',components:[{type:1,components:[{type:4,custom_id:'question',label:'Your question or error code',style:2,required:true,max_length:1500}]}]}});
   if(i.type===5&&i.data.custom_id==='support:question'){
     const question=i.data.components?.flatMap(row=>row.components||[]).find(c=>c.custom_id==='question')?.value;
