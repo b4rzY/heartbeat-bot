@@ -4,5 +4,6 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci --omit=dev --ignore-scripts
 COPY *.js ./
+COPY honeypot-config.json ./
 USER node
 CMD ["node", "index.js"]

@@ -1,0 +1,25 @@
+name: Set up honeypot
+on: workflow_dispatch
+permissions:
+  contents: write
+concurrency: honeypot-setup
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test
+      - run: node scripts/setup-honeypot.mjs
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+      - name: Save honeypot channel IDs
+        run: |
+          git add worker/honeypot-config.json
+          git diff --cached --quiet && exit 0
+          git config user.name heartbeat-bot
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git commit -m "Save honeypot channel configuration"
+          git push

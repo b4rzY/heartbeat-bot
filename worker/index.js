@@ -1,5 +1,7 @@
 import {Client, Events, GatewayIntentBits, Options} from 'discord.js';
 import {createHandler} from './handler.js';
+import {createHoneypot} from './honeypot.js';
+import honeypotConfig from './honeypot-config.json' with {type:'json'};
 
 if (!process.env.DISCORD_TOKEN || !process.env.HEARTBEAT_DISCORD_SYNC_SECRET) throw Error('Missing required support credentials');
 const client = new Client({
@@ -20,7 +22,11 @@ client.once(Events.ClientReady, () => {
     if (typeof result.answer !== 'string' || !result.answer.trim()) throw Error('Empty support answer');
     return result;
   }});
-  client.on(Events.MessageCreate, handle);
+  const trap = createHoneypot({config:honeypotConfig, request:(method,path,body)=>client.rest[method.toLowerCase()](path, body ? {body} : undefined)});
+  client.on(Events.MessageCreate, async message => {
+    if (await trap({id:message.id,guild_id:message.guildId,channel_id:message.channelId,author:{id:message.author.id},webhook_id:message.webhookId})) return;
+    await handle(message);
+  });
 });
 client.on(Events.Error, () => console.error('gateway_error'));
 client.on(Events.ShardDisconnect, event => console.log(JSON.stringify({event:'gateway_disconnected', code:event.code})));

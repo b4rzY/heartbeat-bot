@@ -2,6 +2,9 @@ import {randomUUID,timingSafeEqual} from 'node:crypto';
 import {discord} from '../lib/discord.js';
 import {mentionedQuestion} from '../lib/mentions.js';
 import config from '../config.json' with {type:'json'};
+import {createHoneypot} from '../worker/honeypot.js';
+import honeypotConfig from '../worker/honeypot-config.json' with {type:'json'};
+const trap=createHoneypot({config:honeypotConfig,request:discord});
 export const maxDuration=60;
 async function website(path,body){
  const response=await fetch('https://heartbeatpub.com/api/internal/'+path,{method:'POST',headers:{'content-type':'application/json',authorization:`Bearer ${process.env.HEARTBEAT_DISCORD_SYNC_SECRET}`},body:JSON.stringify(body),signal:AbortSignal.timeout(18000)});
@@ -28,6 +31,7 @@ export async function POST(request){
      if(cursors[channel.id]&&BigInt(message.id)<=BigInt(cursors[channel.id]))continue;
      const question=mentionedQuestion(message,config.support.botId);
      const recent=Date.parse(message.timestamp)>Date.now()-24*60*60*1000;
+     if(recent&&await trap({...message,guild_id:config.guildId,channel_id:channel.id})){cursors[channel.id]=message.id;continue;}
      const replied=messages.some(m=>m.author.id===config.support.botId&&m.message_reference?.message_id===message.id);
      if(question&&recent&&!replied){
       if(answered>=8||Date.now()-started>38000)break;
