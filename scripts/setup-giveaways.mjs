@@ -1,0 +1,11 @@
+import config from '../config.json' with {type:'json'};
+import {discord} from '../lib/discord.js';
+const channels=await discord('GET',`/guilds/${config.guildId}/channels`);
+const parent=channels.find(c=>c.name==='💬 COMMUNITY'&&c.type===4);if(!parent)throw Error('Community category missing');
+let channel=channels.find(c=>c.name==='giveaways'&&c.type===0);
+if(!channel)channel=await discord('POST',`/guilds/${config.guildId}/channels`,{name:'giveaways',type:0,parent_id:parent.id,topic:'React with 🎉 to enter. King’s rolls up to 3 winners. Prizes: 7 days of access to available public games. Request games in #general-chat.',permission_overwrites:[{id:config.guildId,type:0,allow:String(1024n|65536n|64n),deny:String(2048n|(1n<<35n)|(1n<<36n)|(1n<<38n))},{id:config.support.staffRoleId,type:0,allow:'68672',deny:'0'},{id:config.support.botId,type:1,allow:'85056',deny:'0'}]});
+const body={embeds:[{title:'🎁 Heart Beat Giveaways',description:'React with 🎉 on a giveaway to enter. King’s can roll 1–3 random winners whenever ready.\nEach winner receives **7 days of game access**, activated by King’s through a private support ticket.\nPrizes come from currently available public games. Request another game in <#1555637348627386408>.\n\n**King’s:** use Create Giveaway, choose 1–3 winners and enter a game name or `random`.',color:0xe74c3c}],components:[{type:1,components:[{type:2,style:1,label:'Create Giveaway',custom_id:'giveaway:create'}]}],allowed_mentions:{parse:[]}};
+const messages=await discord('GET',`/channels/${channel.id}/messages?limit=100`);
+const panel=messages.find(m=>m.author.id===config.support.botId&&m.components?.some(r=>r.components?.some(c=>c.custom_id==='giveaway:create')));
+const message=await discord(panel?'PATCH':'POST',`/channels/${channel.id}/messages${panel?'/'+panel.id:''}`,body);
+console.log(JSON.stringify({channelId:channel.id,panelId:message.id}));

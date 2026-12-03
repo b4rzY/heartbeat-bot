@@ -6,6 +6,7 @@ import { discord } from '../lib/discord.js';
 import { waitUntil } from '@vercel/functions';
 import { openTicket } from '../lib/tickets.js';
 import {canClose,closeTicket} from '../lib/ticket-close.js';
+import {isGiveawayHost,runGiveaway} from '../lib/giveaways.js';
 export const maxDuration=60;
 import { GAMES } from '../lib/games.js';
 
@@ -29,6 +30,15 @@ export async function POST(request) {
   const i = JSON.parse(body);
   if (i.type === 1) return Response.json({ type: 1 }); // PING
   if (i.guild_id !== config.guildId) return reply('This action is only available in Heart Beat.');
+  if((i.type===3||i.type===5)&&i.data.custom_id?.startsWith('giveaway:')){
+    if(!isGiveawayHost(i,config))return reply('Only King’s can create or roll giveaways.');
+    if(i.type===3&&i.data.custom_id==='giveaway:create')return Response.json({type:9,data:{custom_id:'giveaway:create-submit',title:'Create Giveaway',components:[{type:1,components:[{type:4,custom_id:'count',label:'Number of winners (1–3)',style:1,required:true,value:'1',max_length:1}]},{type:1,components:[{type:4,custom_id:'game',label:'Public game name, or random',style:1,required:true,value:'random',max_length:100}]}]}});
+    if((i.type===5&&i.data.custom_id==='giveaway:create-submit')||(i.type===3&&/^giveaway:roll:\d{17,20}$/.test(i.data.custom_id))){
+      waitUntil((async()=>{let content;try{content=await runGiveaway(i,config,discord);}catch(error){console.error('Giveaway failed',error.message);content='Could not finish: '+error.message;}await discord('PATCH',`/webhooks/${i.application_id}/${i.token}/messages/@original`,{content:content.slice(0,2000),allowed_mentions:{parse:[]}});})());
+      return Response.json({type:5,data:{flags:64}});
+    }
+    return reply('Unknown giveaway action.');
+  }
   if(i.type===3&&['support:close','support:transcript'].includes(i.data.custom_id)){
     const channel=await discord('GET',`/channels/${i.channel_id}`);
     if(!canClose(i,channel,config))return reply('Only the ticket opener or King’s can do this.');
