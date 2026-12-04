@@ -29,10 +29,11 @@
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302234442",
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302239603",
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643340628",
-      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643359351"
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643359351",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567573177"
     ],
-    "buildid": "26538825",
-    "changedAt": 1794315321
+    "buildid": "27077711",
+    "changedAt": 1796306327
   },
   "arena-breakout": {
     "notes": [],
@@ -184,8 +185,8 @@
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852989025",
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853002836"
     ],
-    "buildid": "27086340",
-    "changedAt": 1796211777
+    "buildid": "27116124",
+    "changedAt": 1796302912
   },
   "cs2": {
     "notes": [
@@ -244,7 +245,7 @@
   },
   "rust": {
     "notes": [],
-    "buildid": "26898638",
-    "changedAt": 1795577050
+    "buildid": "27094037",
+    "changedAt": 1796323512
   }
 }
