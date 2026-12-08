@@ -31,10 +31,11 @@
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643340628",
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643359351",
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567573177",
-      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567578340"
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567578340",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567591018"
     ],
-    "buildid": "27141137",
-    "changedAt": 1796394194
+    "buildid": "27225123",
+    "changedAt": 1796730871
   },
   "arena-breakout": {
     "notes": [],
@@ -62,8 +63,8 @@
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849192144183645",
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567568875"
     ],
-    "buildid": "27056306",
-    "changedAt": 1796223587
+    "buildid": "27055356",
+    "changedAt": 1796741951
   },
   "dayz": {
     "notes": [
@@ -88,10 +89,11 @@
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846651706694342",
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847286114048305",
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643341170",
-      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849458702693018"
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849458702693018",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567590646"
     ],
-    "buildid": "26619995",
-    "changedAt": 1794909640
+    "buildid": "27111993",
+    "changedAt": 1796724012
   },
   "the-isle": {
     "notes": [
@@ -164,8 +166,8 @@
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853003599",
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567578528"
     ],
-    "buildid": "27148287",
-    "changedAt": 1796401846
+    "buildid": "27214746",
+    "changedAt": 1796713475
   },
   "dead-by-daylight": {
     "notes": [
@@ -174,10 +176,11 @@
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643356687",
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110432541",
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110447019",
-      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853004040"
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853004040",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567591880"
     ],
-    "buildid": "26935610",
-    "changedAt": 1796140671
+    "buildid": "27131505",
+    "changedAt": 1796745395
   },
   "active-matter": {
     "notes": [
