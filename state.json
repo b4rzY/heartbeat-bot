@@ -70,8 +70,8 @@
     "notes": [
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1844115010488662"
     ],
-    "buildid": "27029119",
-    "changedAt": 1796036398
+    "buildid": "27256956",
+    "changedAt": 1796814008
   },
   "arc-raiders": {
     "notes": [
@@ -188,10 +188,11 @@
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110432718",
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852980751",
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852989025",
-      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853002836"
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853002836",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137109913"
     ],
-    "buildid": "27116124",
-    "changedAt": 1796302912
+    "buildid": "27256063",
+    "changedAt": 1796811583
   },
   "cs2": {
     "notes": [
@@ -250,7 +251,7 @@
   },
   "rust": {
     "notes": [],
-    "buildid": "27181729",
-    "changedAt": 1796557571
+    "buildid": "27242318",
+    "changedAt": 1796799975
   }
 }
