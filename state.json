@@ -71,8 +71,8 @@
     "notes": [
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1844115010488662"
     ],
-    "buildid": "27256956",
-    "changedAt": 1796814008
+    "buildid": "27408730",
+    "changedAt": 1797332355
   },
   "arc-raiders": {
     "notes": [
@@ -91,10 +91,11 @@
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847286114048305",
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643341170",
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849458702693018",
-      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567590646"
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567590646",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137132783"
     ],
-    "buildid": "27111993",
-    "changedAt": 1796724012
+    "buildid": "27291732",
+    "changedAt": 1797328821
   },
   "the-isle": {
     "notes": [
@@ -156,10 +157,11 @@
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846651706682663",
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302232787",
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302239982",
-      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302249721"
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302249721",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137134975"
     ],
-    "buildid": "26949024",
-    "changedAt": 1796065276
+    "buildid": "27332533",
+    "changedAt": 1797361389
   },
   "rob-run": {
     "notes": [
@@ -256,7 +258,7 @@
   },
   "rust": {
     "notes": [],
-    "buildid": "27242318",
-    "changedAt": 1796799975
+    "buildid": "27409510",
+    "changedAt": 1797339405
   }
 }
