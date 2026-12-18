@@ -172,10 +172,11 @@
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853003599",
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567578528",
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137113431",
-      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137119017"
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137119017",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463737177"
     ],
-    "buildid": "27322087",
-    "changedAt": 1797015176
+    "buildid": "27506826",
+    "changedAt": 1797604015
   },
   "dead-by-daylight": {
     "notes": [
@@ -260,7 +261,7 @@
   },
   "rust": {
     "notes": [],
-    "buildid": "27467761",
-    "changedAt": 1797534030
+    "buildid": "27503607",
+    "changedAt": 1797599708
   }
 }
