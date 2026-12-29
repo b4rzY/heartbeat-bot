@@ -207,7 +207,8 @@
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463746873",
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463754960",
       "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463759229",
-      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463772093"
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463772093",
+      "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463771249"
     ],
     "buildid": "27736635",
     "changedAt": 1798475496
@@ -269,7 +270,7 @@
   },
   "rust": {
     "notes": [],
-    "buildid": "27721910",
-    "changedAt": 1798444372
+    "buildid": "27749227",
+    "changedAt": 1798514585
   }
 }
