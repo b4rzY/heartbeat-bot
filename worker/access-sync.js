@@ -1,6 +1,6 @@
 const defaultUrl = 'https://heartbeat-bot.vercel.app/api/sync';
 
-export function startAccessSync({token,fetcher = fetch,url = defaultUrl,intervalMs = 120000,
+export function startAccessSync({token,fetcher = fetch,url = defaultUrl,intervalMs = 1800000,
   timeoutMs = 90000, schedule = setInterval, unschedule = clearInterval, logger = console} = {}) {
   if (!token) throw Error('Missing Discord token for access sync');
   let inFlight = false, stopped = false, failed = false;

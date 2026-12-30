@@ -15,6 +15,7 @@ export async function POST(request){
  const secret=process.env.HEARTBEAT_DISCORD_SYNC_SECRET;
  const expected=Buffer.from(`Bearer ${secret||''}`),actual=Buffer.from(request.headers.get('authorization')||'');
  if(!secret||actual.length!==expected.length||!timingSafeEqual(actual,expected))return Response.json({ok:false},{status:401});
+ if(process.env.HEARTBEAT_POLL_FALLBACK_ENABLED!=='true')return Response.json({ok:true,disabled:true});
  const lease=randomUUID();
  const state=await website('discord/poll-state',{action:'claim',lease});
  if(!state.ok)return Response.json({ok:true,busy:true});

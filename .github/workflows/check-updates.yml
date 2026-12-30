@@ -18,11 +18,6 @@ jobs:
       - run: node scripts/check-updates.mjs
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
-      - name: Sync website access roles
-        if: always()
-        run: node scripts/sync-roles.mjs
-        env:
-          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
       - name: Save builds and mention cursors
         if: always()
         run: |
