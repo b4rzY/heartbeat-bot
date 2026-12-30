@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {POST} from './poll.js';
+import {POST} from '../api/poll.js';
 
 test('minute poll is disabled by default without touching website state',async()=>{
  const previousSecret=process.env.HEARTBEAT_DISCORD_SYNC_SECRET;
